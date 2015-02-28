@@ -1,12 +1,12 @@
 Welcome to the DOGE wiki!
 
-[Setup][internal-ref]
+[Setup](#setup)
 
 
 
 
 
-[internal-ref]: test
-Info
-
+<a name="setup"></a> 
+Setup Info
+==========
 
