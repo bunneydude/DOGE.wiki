@@ -3,7 +3,7 @@ Welcome to the DOGE wiki!
 
 [Setup](#setup)
 
-[Project Overview](#overview)
+[Project Overview](https://github.com/bunneydude/DOGE/wiki/Project-Overview)
 
 
 
