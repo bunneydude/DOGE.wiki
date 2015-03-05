@@ -1,3 +1,3 @@
 * [[Home]]
-* [Getting Started](/DOGE/wiki#wiki-Getting-Started)
-* [Project Overview](/DOGE/wiki#wiki-Project-Overview)
+* [Getting Started](/DOGE/wiki/Getting-Started)
+* [Project Overview](/DOGE/wiki/Project-Overview)
