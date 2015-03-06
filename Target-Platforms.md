@@ -15,7 +15,7 @@ Current Target Platforms
       * Power - 3.3V rail, unregulated (intended for coin cell)
       * Sensors - TC1046VNBTR temperature sensor
 
-   Edison
+   * Edison
       * Microcontroller - Quark MCU or emulated Arduino
       * Primary radios - WiFi, BTLE
       * Secondary radios - CC110L, nRF24L01P
