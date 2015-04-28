@@ -2,7 +2,8 @@
 1. Webserver
 1. Routing Processor (RP)
 1. vis.js based webpage
-Messaging Protocol
+
+# Messaging Protocol
 The Routing Processor (RP) and the vis.js webpage will connect to the webserver socket and join as rooms/channels (See Reference below for information on rooms). The RP will join the room as 'rpsock'...
 
 On network creation the Routing Processor will send a JSON message {'load_network', ...
