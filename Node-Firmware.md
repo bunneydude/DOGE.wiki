@@ -1,5 +1,5 @@
-Original Plan
--------------
+Original Plan - Contiki
+-----------------------
 The first idea was to work with [Contiki](http://www.contiki-os.org/). However, we ran into a few limitations. Porting Contiki to the MSP430G2553 [has been done](http://www.bithappens.se/blog/2013/05/26/contiki-for-ti-msp430-launchpad/) but at the expense of some key Contiki features like uIP and power profiling. Some example program sizes were ([source](http://www.bithappens.se/blog/2013/05/26/contiki-for-ti-msp430-launchpad/)):
       - Blink: 3.3 kB Flash, 194 B RAM
       - Blink + serial: 6.4 KB Flash, 222 B RAM
@@ -11,8 +11,8 @@ Also, the current version of Contiki doesn't allow for [multiple radio interface
 
 
 
-Current Plan: nodeCtrl
-----------------------
+Current Plan - nodeCtrl
+-----------------------
 The current name given to this custom firmware is 'nodeCtrl' (node control). 
 Instead of letting a node handle all the algorithms needed for a wireless sensor network such as route discovery, the node will yield to a 'master node' for configuration data. 
 For example, a node will still do neighbor discovery but it will forward this data to the master node and in response will be told how to route packets for multi-hop paths through the network. If the master node has more advanced hardware and supports a user interface (e.g. an Intel Edison) then the user will be able to alter the network interactively. 
