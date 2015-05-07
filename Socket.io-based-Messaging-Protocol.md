@@ -1,10 +1,10 @@
 ## Modules using Socket.io
-1. Webserver
-1. Routing Processor (RP)
-1. vis.js based webpage
+1. Webserver - Port 8000
+1. Doge Hub <-> Chart Web Page - Port 3000
+1. Routing Processor (RP) <-> vis.js based Network Graph Web Page - Port 4000
 
 ## Messaging Protocol
-The Routing Processor (RP) and the vis.js webpage will connect to the webserver socket and join as rooms/channels (See Reference below for information on rooms). The RP will join the room as 'rpsock'...
+The Routing Processor (RP) and the vis.js webpage will connect to the webserver socket and join as rooms/channels (See Reference below for information on rooms). The RP will join the room as 'rpsock' and the vis.js based browser will join as 'browsersock'
 
 On network creation the Routing Processor will send a JSON message {'load_network', ...
 
