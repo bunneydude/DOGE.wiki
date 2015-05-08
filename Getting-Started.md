@@ -1,16 +1,93 @@
-Describes how to get a network up and running.
+*N.B. Currently the required files are on the develop branch, not master.*
+
+The below assumes an environment variable named $DOGE_ROOT that points to the 'DOGE' folder of the repo. The packages used (git, pip) come from the opkg repo set up following the steps [here](alextgalileo.altervista.org/edison-package-repo-configuration-instructions.html).
 
 
-Setup Info
-==========
-###Setup Edison for talking to nodes
-(required files are currently on the develop branch, not master)
+Setup Webserver
+===============
+The currently installed modules are located at `$DOGE_ROOT/linux/webserver/node_modules`. You will require the following:
+
+   `vis`
+   `express`
+   `ionic`
+   `socket.io`
+
+The vis module is already part of the repo as a submodule. If you didn't clone the DOGE repo w/ --recursive, the directory will be empty. If so, do the following:
+
+   `cd $DOGE_ROOT/linux/webserver/node_modules/vis`
+
+   `git submodule init`
+
+   `git submodule update`
+
+You should see git fetch the files. If you get the following error:
+
+   `git: 'submodule' is not a git command. See 'git --help'`
+
+Then your git does not have the submodule command. For a workaround you can still install vis through the nodejs package manager in the next step.
+
+Now we can install the rest of the modules via the nodejs package manager. They are large packages, so don't be alarmed if it takes a few minutes.
+
+   `cd $DOGE_ROOT/linux/webserver`
+
+   `npm install express ionic socket.io`
+
+If you weren't able to set up the vis submodule above, run the following (also executed from the `$DOGE_ROOT/linux/webserver directory`):
+
+   `npm install vis`
+
+Finally, we need to install the Python module for socketIO using pip.
+
+   If you don't have it installed already, you can get pip with:
+
+      `opkg install python-pip`
+
+Install the module:
+
+   `pip install socketIO_client`
+
+If you get the error:
+
+   `ImportError: No module named pkg_resources`
+
+Run the following (taken from this [community post](https://communities.intel.com/thread/55692?start=105&tstart=0))
+
+   `curl https://bootstrap.pypa.io/ez_setup.py | python`
+
+
+###Running websever-only test
+
+Start the server. Note, the name of the nodeJS binary is not the same for all systems. On Yocto (default of Edison) it's called 'node' but on Ubuntu you might see it as 'nodejs'.
+
+   `cd $DOGE_ROOT/linux/webserver/vis`
+
+   `node server.js &`
+
+Launch python script:
+
+   `cd $DOGE_ROOT/linux`
+
+   `python -m doge.scripts.doge_test &`
+
+There should be a series of prints ending with "Successfully send network load message". Open an Internet browser and go to http://\<Edison's ip address>:8124
+
+You should now see the network graph. When you're done, enter the following to stop the scripts
+
+   `fg`
+
+   \<ctrl-c>
+
+Once for the python and again for the server.
+
+
+Setup Edison for talking to nodes
+=================================
 
 Launch Arduino sketch:
 
 * Copy radio_proxy.cpp.elf to /sketch
-* chmod a+x radio_proxy.cpp.elf
-* ./radio_proxy.cpp.elf /dev/null /dev/ttyGS0
+* `chmod a+x radio_proxy.cpp.elf`
+* `./radio_proxy.cpp.elf /dev/null /dev/ttyGS0`
 
 Install python module sysv_ipc:
 
@@ -20,6 +97,8 @@ Build shared library for protocol code:
 
 * run the script setup_protocol.py located in /linux/doge/core
 
+Code compilation
+================
 
 ##LPC Leaf Node Compilation
 
