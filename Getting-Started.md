@@ -38,9 +38,9 @@ If you weren't able to set up the vis submodule above, run the following (also e
 
 Finally, we need to install the Python module for socketIO using pip.
 
-   If you don't have it installed already, you can get pip with:
+If you don't have it installed already, you can get pip with:
 
-      `opkg install python-pip`
+  `opkg install python-pip`
 
 Install the module:
 
