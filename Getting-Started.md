@@ -32,7 +32,7 @@ Now we can install the rest of the modules via the nodejs package manager. They 
 
    `npm install express ionic socket.io`
 
-If you weren't able to set up the vis submodule above, run the following (also executed from the `$DOGE_ROOT/linux/webserver directory`):
+If you weren't able to set up the vis submodule above, run the following (also executed from the `$DOGE_ROOT/linux/webserver` directory):
 
    `npm install vis`
 
