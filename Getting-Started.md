@@ -59,7 +59,7 @@ Run the following (taken from this [community post](https://communities.intel.co
 
 Start the server. Note, the name of the nodeJS binary is not the same for all systems. On Yocto (default of Edison) it's called 'node' but on Ubuntu you might see it as 'nodejs'.
 
-   `cd $DOGE_ROOT/linux/webserver/vis`
+   `cd $DOGE_ROOT/linux/webserver/js`
 
    `node server.js &`
 
@@ -69,9 +69,11 @@ Launch python script:
 
    `python -m doge.scripts.doge_test &`
 
-There should be a series of prints ending with "Successfully send network load message". Open an Internet browser and go to http://\<Edison's ip address>:8124
+There should be a series of prints ending with "Successfully send network load message". Open an Internet browser and go to http://\<Edison's ip address>:8000
 
-You should now see the network graph. When you're done, enter the following to stop the scripts
+You should now see the Doge UI web page. The Network Graph view is available as one of the views controllable via the view select button at the top-right of the web page. 
+
+When you're done, enter the following to stop the scripts
 
    `fg`
 
