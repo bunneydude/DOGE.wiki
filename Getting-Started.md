@@ -14,7 +14,9 @@ The currently installed modules are located at `$DOGE_ROOT/linux/webserver/node_
    `socket.io`
    `request`
 
-The vis module is already part of the repo as a submodule. If you didn't clone the DOGE repo w/ --recursive, the directory will be empty. If so, do the following:
+The `angular` library is already part of the repo. 
+
+The `vis` module is part of the repo as a submodule. If you didn't clone the DOGE repo w/ --recursive, the directory will be empty. If so, do the following:
 
    `cd $DOGE_ROOT/linux/webserver/node_modules/vis`
 
