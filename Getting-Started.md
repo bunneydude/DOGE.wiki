@@ -7,6 +7,7 @@ Setup Webserver
 ===============
 The currently installed modules are located at `$DOGE_ROOT/linux/webserver/node_modules`. You will require the following:
 
+   `angular`
    `vis`
    `express`
    `ionic`
