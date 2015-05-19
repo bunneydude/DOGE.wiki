@@ -11,7 +11,7 @@ The currently installed modules are located at `$DOGE_ROOT/linux/webserver/node_
    `express`
    `ionic`
    `socket.io`
-   `requests`
+   `request`
 
 The vis module is already part of the repo as a submodule. If you didn't clone the DOGE repo w/ --recursive, the directory will be empty. If so, do the following:
 
@@ -31,7 +31,7 @@ Now we can install the rest of the modules via the nodejs package manager. They 
 
    `cd $DOGE_ROOT/linux/webserver`
 
-   `npm install express ionic socket.io requests`
+   `npm install express ionic socket.io request`
 
 If you weren't able to set up the vis submodule above, run the following (also executed from the `$DOGE_ROOT/linux/webserver` directory):
 
