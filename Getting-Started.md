@@ -1,5 +1,3 @@
-*N.B. Currently the required files are on the develop branch, not master.*
-
 The below assumes an environment variable named $DOGE_ROOT that points to the 'DOGE' folder of the repo. The packages used (git, pip) come from the opkg repo set up following the steps [here](alextgalileo.altervista.org/edison-package-repo-configuration-instructions.html).
 
 
