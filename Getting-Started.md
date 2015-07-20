@@ -109,12 +109,67 @@ Note that if you want to run DOGE python scripts from the internet you could als
 
 Code compilation
 ================
+##MSP430 BoosterPack
+1. Download Energia from http://energia.nu/download/
+
+2. Extract Energia to any location of your choosing.
+
+3. In the DOGE root directory, open "setup_msp430.sh" and change the ENERGIA_LIB_DIRECTORY variable to point to the Energia libraries directory. 
+
+4. Clean any symlinked files using "./setup_msp430.sh clean"
+
+5. Symlink files in DOGE to a nodeCtrl project using "./setup_msp430.sh"
+
+6. Launch Energia
+
+7. Open nodeCtrl.ino in your Energia libraries directory.
 
 ##LPC Leaf Node Compilation
 
-##Cygwin
-1 Install [GNU C (GNU Tools for ARM Embedded Processors)](https://launchpad.net/gcc-arm-embedded/+download)
+1. Download LPC Xpresso
 
-2 Add GNU C (GNU Tools for ARM Embedded Processors) bin directory to your PATH
+2. Launch LPC Xpresso
+
+3. In the Quickstart Panel, Click "Import Project(s)"
+
+4. Under "Project archive (zip)", click "Browse…"
+
+5. In the "Select the archive containing the projects to import" window, open the CMSIS_CORE folder and select the "CMSIS_CORE_Latest.zip" file.
+
+6. Click "Next" to continue.
+
+7. Select "CMSIS_CORE_LPC8xx", and click "Finish".
+
+8. Right Click inside the Project Explorer window and select "New Project"
+
+9. Expand the "C/C++" options and select "LPCXpresso C Project." Click "Next" to continue.
+
+10. Expand the LPC8xx options and Select "LPC81x -> C Project". Click "Next" to continue.
+
+11. Name the project "lpc812_nodeCtrl". Click "Next" to continue.
+
+12. Select the "LPC812" MCU target under "LPC8xx". Click "Next" to continue.
+
+13. On the CMSIS Library Project Selection, under "CMSIS Core Library", select "CMSIS_CORE_LPC8xx". Click "Next" until you reach the MTB Options page.
+
+14. Uncheck "Enable definition of buffer array for MTB". Click "Next" to continue.
+
+15. On the "Other Options" page, uncheck "Enable Linker Support for CRP".
+
+16. Click "Next" and Finish.
+
+17. In the setup_lpc812.sh script, change the XPRESSO_LIB_DIR to match the lpc812_nodeCtrl workspace directory.
+
+18. Run setup_lpc812.sh script to symlink all the files in nodeCtrl to your LPC Xpresso project
+
+19. In LPCXpresso, Press "F5" to refresh the Project Explorer Window.
+
+20. Delete "lpc812_nodeCtrl.c" added as part of the new project wizard. 
+
+##GCC Tools for ARM Embedded Processors
+
+1. Install [GNU C (GNU Tools for ARM Embedded Processors)](https://launchpad.net/gcc-arm-embedded/+download)
+
+2. Add GNU C (GNU Tools for ARM Embedded Processors) bin directory to your PATH
 
     export PATH=$PATH:/c/Program\ Files\ \(x86\)/GNU\ Tools\ ARM\ Embedded/4.9\ 2014q4/bin
