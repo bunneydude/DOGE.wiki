@@ -124,6 +124,10 @@ Code compilation
 
 7. Open nodeCtrl.ino in your Energia libraries directory.
 
+8. Click File->Preferences, and check "Use external editor". This step will prevent Energia from undoing or modifying the changes made in a normal text editor/IDE.
+
+9. Finally, click "Sketch->Verify /Compile".
+
 ##LPC Leaf Node Compilation
 
 1. Download LPC Xpresso
