@@ -99,7 +99,7 @@ Install python module sysv_ipc:
 
 Build shared library for protocol code:
 
-* run the script setup_protocol.py located in /linux/doge/core
+* run the script setup_protocol.sh located in /linux/doge/core
 
 DOGE webserver access on a private LAN
 =================================
