@@ -130,9 +130,13 @@ Code compilation
 
 ##LPC Leaf Node Compilation
 
-1. Download LPC Xpresso
+Compiling FW for the LPC Leaf Nodes requires the LPC Xpresso IDE and its supplied libraries.
 
-2. Launch LPC Xpresso
+###LPC Xpresso Installation Steps
+
+1. Download and install LPC Xpresso from https://www.lpcware.com/lpcxpresso/download.
+
+2. Launch LPC Xpresso.
 
 3. In the Quickstart Panel, Click "Import Project(s)"
 
@@ -144,31 +148,82 @@ Code compilation
 
 7. Select "CMSIS_CORE_LPC8xx", and click "Finish".
 
-8. Right Click inside the Project Explorer window and select "New Project"
+###Setup LPC812 nodeCtrl project in Xpresso
+1. Right Click inside the Project Explorer window and select "New Project".
 
-9. Expand the "C/C++" options and select "LPCXpresso C Project." Click "Next" to continue.
+2. Expand the "C/C++" options and select "LPCXpresso C Project." Click "Next" to continue.
 
-10. Expand the LPC8xx options and Select "LPC81x -> C Project". Click "Next" to continue.
+3. Expand the LPC8xx options and Select "LPC81x -> C Project". Click "Next" to continue.
 
-11. Name the project "lpc812_nodeCtrl". Click "Next" to continue.
+4. Name the project "lpc812_nodeCtrl". Click "Next" to continue.
 
-12. Select the "LPC812" MCU target under "LPC8xx". Click "Next" to continue.
+5. Select the "LPC812" MCU target under "LPC8xx". Click "Next" to continue.
 
-13. On the CMSIS Library Project Selection, under "CMSIS Core Library", select "CMSIS_CORE_LPC8xx". Click "Next" until you reach the MTB Options page.
+6. On the CMSIS Library Project Selection page, under "CMSIS Core Library", select "CMSIS_CORE_LPC8xx". Click "Next" until you reach the MTB Options page.
 
-14. Uncheck "Enable definition of buffer array for MTB". Click "Next" to continue.
+7. Uncheck "Enable definition of buffer array for MTB". Click "Next" to continue.
 
-15. On the "Other Options" page, uncheck "Enable Linker Support for CRP".
+8. On the "Other Options" page, uncheck "Enable Linker Support for CRP".
 
-16. Click "Next" and Finish.
+9. Click "Next" and Finish.
 
-17. In the setup_lpc812.sh script, change the XPRESSO_LIB_DIR to match the lpc812_nodeCtrl workspace directory.
+10. In the setup_lpc812.sh script, change the XPRESSO_LIB_DIR to match the lpc812_nodeCtrl workspace irectory.
 
-18. Run setup_lpc812.sh script to symlink all the files in nodeCtrl to your LPC Xpresso project
+11. Run setup_lpc812.sh script to symlink all the files in nodeCtrl to your LPC Xpresso project
 
-19. In LPCXpresso, Press "F5" to refresh the Project Explorer Window.
+12. In LPCXpresso, Press "F5" to refresh the Project Explorer Window.
 
-20. Delete "lpc812_nodeCtrl.c" added as part of the new project wizard. 
+13. Delete "lpc812_nodeCtrl.c" added as part of the new project wizard. 
+
+14. Right click on the "lpc812_nodeCtrl" folder and click "Properties".
+
+15. In the C/C++ Build->Settings page, click on the "Tool Settings" tab.
+
+16. Click on the + Icon (Add…) under MCU Compiler Options->Includes to add all the folders under the workspace src directory.
+
+17. Then click on the "Build Steps" tab.
+
+18. Click "Edit…" in the Post-build steps and remove the "# " from these two commands to uncomment them: 
+
+    `# arm-none-eabi-objcopy -v -O binary "${BuildArtifactFileName}" "${BuildArtifactFileBaseName}.bin"`
+
+    `# checksum -p ${TargetChip} -d "${BuildArtifactFileBaseName}.bin"`
+
+19. Then add this command after the checksum:
+
+    `arm-none-eabi-objcopy -I binary "${BuildArtifactFileBaseName}.bin" -O ihex "${BuildArtifactFileBaseName}.hex"`
+
+20. Click "OK".
+
+###Flashing the Leaf Nodes (Windows)
+
+1. Download and install Flash Magic from http://www.flashmagictool.com/.
+
+2. Run Flash Magic.
+
+3. In the "Step 1 - Communications" box:
+    
+    a. Select "LPC812M101JD20".
+		
+    b. Select the COM Port for your serial cable.
+    
+    c. Select None(ISP) under "Interface".
+    
+    d. Enter 14.746 under "Oscillator(MHz)".
+
+4. In the "Step 3 - Hex File" box, browse to your hex file in the build output directory of your LPC Xpresso workspace (e.g. workspace\lpc812_nodeCtrl\Debug\lpc812_nodeCtrl.hex).
+
+5. In the "Step 4 - Options" box, select "Verify after programming".
+
+6. Connect the TX pin on your serial cable to the RX pin on the leaf node.
+
+7. Connect the RX pin on your serial cable to the TX pin on the leaf node.
+
+8. Pull the ISP pin on the LPC812 low.
+
+9. Pull the Reset pin on the LPC812 low briefly and then leave it disconnected.
+
+10. In "Step 5 - Start!", click the Start button.
 
 ##GCC Tools for ARM Embedded Processors
 
