@@ -56,6 +56,9 @@ Run the following (taken from this [community post](https://communities.intel.co
 
    `curl https://bootstrap.pypa.io/ez_setup.py | python`
 
+Install the Python IPC library:
+
+   `pip install sysv_ipc`
 
 ###Running websever-only test
 
