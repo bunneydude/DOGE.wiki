@@ -100,10 +100,6 @@ Launch Arduino sketch:
 * `chmod a+x radio_proxy.cpp.elf`
 * `./radio_proxy.cpp.elf /dev/null /dev/ttyGS0`
 
-Install python module sysv_ipc:
-
-* Follow the steps under /doge/libs/sysv_ipc.txt.
-
 Build shared library for protocol code:
 
 * run the script setup_protocol.sh located in /linux/doge/core
