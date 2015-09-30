@@ -56,9 +56,9 @@ Run the following (taken from this [community post](https://communities.intel.co
 
    `curl https://bootstrap.pypa.io/ez_setup.py | python`
 
-Install the Python IPC library:
+Install the Python IPC and cobs libraries:
 
-   `pip install sysv_ipc`
+   `pip install sysv_ipc cobs`
 
 Switch into the $DOGE_ROOT/linux/doge/core directory and modify the setup_protocol.sh DOGE_DIR to point to your $DOGE_ROOT. Then run setup_protocol.sh.
 
