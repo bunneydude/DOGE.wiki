@@ -60,6 +60,10 @@ Install the Python IPC library:
 
    `pip install sysv_ipc`
 
+Switch into the $DOGE_ROOT/linux/doge/core directory and modify the setup_protocol.sh DOGE_DIR to point to your $DOGE_ROOT. Then run setup_protocol.sh.
+
+   `./setup_protocol.sh`
+
 ###Running websever-only test
 
 Start the server. Note, the name of the nodeJS binary is not the same for all systems. On Yocto (default of Edison) it's called 'node' but on Ubuntu you might see it as 'nodejs'.
