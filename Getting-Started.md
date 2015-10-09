@@ -44,7 +44,7 @@ If you don't have it installed already, you can get pip with:
 
   `opkg install python-pip`
 
-Install the module:
+Install the modules:
 
    `pip install socketIO_client sysv_ipc cobs`
 
