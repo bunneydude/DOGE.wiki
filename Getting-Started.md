@@ -38,7 +38,7 @@ If you weren't able to set up the vis submodule above, run the following (also e
 
    `npm install vis`
 
-Finally, we need to install the Python module for socketIO, Python IPC, and cobs libraries using pip.
+Finally, we need to install the Python modules for socketIO, Python IPC, and cobs libraries using pip.
 
 If you don't have it installed already, you can get pip with:
 
