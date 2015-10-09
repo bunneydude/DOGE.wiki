@@ -38,7 +38,7 @@ If you weren't able to set up the vis submodule above, run the following (also e
 
    `npm install vis`
 
-Finally, we need to install the Python module for socketIO using pip.
+Finally, we need to install the Python module for socketIO, Python IPC, and cobs libraries using pip.
 
 If you don't have it installed already, you can get pip with:
 
@@ -46,7 +46,7 @@ If you don't have it installed already, you can get pip with:
 
 Install the module:
 
-   `pip install socketIO_client`
+   `pip install socketIO_client sysv_ipc cobs`
 
 If you get the error:
 
@@ -55,10 +55,6 @@ If you get the error:
 Run the following (taken from this [community post](https://communities.intel.com/thread/55692?start=105&tstart=0))
 
    `curl https://bootstrap.pypa.io/ez_setup.py | python`
-
-Install the Python IPC and cobs libraries:
-
-   `pip install sysv_ipc cobs`
 
 Switch into the $DOGE_ROOT/linux/doge/core directory and modify the setup_protocol.sh DOGE_DIR to point to your $DOGE_ROOT. Then run setup_protocol.sh.
 
