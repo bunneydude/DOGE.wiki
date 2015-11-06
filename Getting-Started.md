@@ -115,6 +115,8 @@ Code compilation
 
 3. In the DOGE root directory, open "setup_msp430.sh" and change the ENERGIA_LIB_DIRECTORY variable to point to the Energia libraries directory. 
 
+**WARNING: Do not open the *.ino files in the local DOGE git workspace. DOGE cannot be compiled this way.**
+
 4. Clean any symlinked files using "./setup_msp430.sh clean"
 
 5. Symlink files in DOGE to a nodeCtrl project using "./setup_msp430.sh"
